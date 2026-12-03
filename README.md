@@ -25,6 +25,8 @@ Os três modos compartilham a lista: transformar ou excluir pontos altera també
 
 Marque as operações desejadas e clique em **Aplicar**. Quando combinadas, a ordem é **escala → rotação → reflexão**. A escala usa fatores independentes (`Sx` e `Sy`), a rotação recebe um ângulo em graus e a reflexão pode ser feita em relação a X, Y ou à origem.
 
+![Triângulo no plano cartesiano ao lado dos controles de rotação, escala e reflexão](./docs/image_1.png)
+
 As operações usam a mesma **Âncora**. Preencha as duas coordenadas para escolhê-la; se faltar uma delas, a aplicação usa a média das coordenadas dos pontos (centroide). Use `(0, 0)` para girar em torno da origem ou refletir em relação aos eixos do plano. Ao adicionar o terceiro ponto ou os seguintes neste modo, a lista é reordenada pelo ângulo em torno do centroide.
 
 **Reverter** aplica a inversa da última operação aos pontos atuais, uma operação por clique. Cadastros e exclusões não fazem parte desse histórico. Para poder reverter uma escala, use fatores diferentes de zero: o formulário aceita zero, mas a matriz resultante não tem inversa.
@@ -33,11 +35,15 @@ As operações usam a mesma **Âncora**. Preencha as duas coordenadas para escol
 
 Cada grupo de três pontos consecutivos na lista forma um triângulo. Um ou dois pontos restantes aparecem no gráfico e só contam para a área quando o trio é completado. Neste modo, um vértice pode ser reutilizado em outro trio; nos demais modos, o cadastro rejeita pares de coordenadas já presentes na lista.
 
+![Triângulos de áreas 24 e 17,5 u² somam 41,5 u²; o ponto isolado fica fora da soma](./docs/image_2.png)
+
 O gráfico indica a área de cada triângulo, e o painel mostra a soma em unidades quadradas (u²). A área é metade do valor absoluto do determinante da matriz cujas linhas são `[x, y, 1]` para os três vértices. Se o algoritmo detectar interseção entre triângulos, ele reúne os vértices e refaz a triangulação; o total corresponde aos triângulos exibidos.
 
 ### Regressão
 
 Selecione um modelo para ver a curva e sua equação. O ajuste é recalculado ao mudar o modelo ou a lista de pontos.
+
+![Curva de regressão exponencial com a estimativa de y = 4,99 destacada para x = 3](./docs/image_3.png)
 
 | Modelo | Equação | Condição para o ajuste |
 | --- | --- | --- |
